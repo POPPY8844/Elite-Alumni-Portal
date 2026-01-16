@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elite Alumni of 2025 Portal</title>
+
+<style>
+:root{
+  --bg:#070b18;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.18);
+  --text:#ffffff;
+  --muted:#cbd5f5;
+  --accent:#38bdf8;
+  --success:#25d366;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+
+body{
+  background:linear-gradient(135deg,#020617,#0b1025);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ===== PASSWORD ===== */
+
+#lockScreen{
+  position:fixed; inset:0;
+  background:radial-gradient(circle at top,#0f172a,#020617);
+  display:flex; align-items:center; justify-content:center;
+  z-index:999;
+  transition:.8s;
+}
+
+.lock-box{
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  padding:30px 25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%; max-width:320px;
+}
+
+.logo img{
+  width:100px;height:100px;border-radius:50%;
+  object-fit:cover;
+  background:#444;margin:0 auto 15px;
+  display:block;
+}
+
+.lock-box input{
+  width:100%;padding:12px;border-radius:10px;
+  border:none;outline:none;margin-top:10px;
+  text-align:center;font-size:16px;
+}
+
+#error{color:#ff8a8a;font-size:13px;display:none;margin-top:8px}
+
+/* ===== MAIN ===== */
+
+main{opacity:0;transition:1s}
+
+header{
+  text-align:center;
+  padding:40px 15px 20px;
+}
+
+header h1{font-size:30px}
+header p{opacity:.8;margin-top:5px}
+
+/* ===== ANNOUNCEMENT ===== */
+
+.notice{
+  margin:20px;
+  padding:15px;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(56,189,248,.05));
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+}
+
+/* ===== INFO GRID ===== */
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+  padding:0 20px;
+}
+
+.panel{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  padding:15px;
+}
+
+/* ===== WHATSAPP ===== */
+
+.whatsapp{
+  margin:25px 20px;
+  padding:20px;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(37,211,102,.25),rgba(37,211,102,.08));
+  border:1px solid rgba(37,211,102,.4);
+  text-align:center;
+}
+
+.whatsapp a{
+  display:inline-block;
+  margin-top:12px;
+  background:var(--success);
+  color:#000;
+  padding:12px 20px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ===== STUDENT GALLERY ===== */
+
+.gallery-title{
+  padding:20px;
+  font-size:18px;
+  font-weight:600;
+}
+
+.gallery{
+  display:flex; gap:18px;
+  padding:0 20px 40px;
+  overflow-x:auto; scroll-behavior:smooth;
+}
+.gallery::-webkit-scrollbar{display:none}
+
+.card{
+  min-width:220px;
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:15px;
+  transition:.3s;
+  opacity:0; transform:translateY(20px);
+}
+.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px)}
+
+.photo{
+  height:140px;
+  border-radius:12px;
+  background:#555;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.photo span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  color:#ddd;
+  font-size:13px;
+}
+
+.name{font-weight:700}
+.badge{font-size:12px;color:var(--accent)}
+
+@media(max-width:480px){
+  header h1{font-size:22px}
+  .card{min-width:190px}
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  margin:20px;
+  padding:18px;
+  text-align:center;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:16px;
+  backdrop-filter:blur(14px);
+  font-size:13px;
+  opacity:.85;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <div class="logo">
+      <img src="logo.png" alt="School Logo">
+    </div>
+    <h2>Elite Alumni Portal</h2>
+    <input type="password" id="pass" placeholder="Enter Password"/>
+    <div id="error">Wrong password!, please contact WhatsApp group for password</div>
+  </div>
+</div>
+
+<main id="content">
+
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="School Logo">
+  </div>
+  <h1>Elite Alumni of 2025</h1>
+  <p>The REAL Journey Begins.</p>
+</header>
+
+<div class="notice">
+  📢 <strong>Announcement:</strong> This is to inform you all that if any of your information is displayed wrongly, please kindly make a formal conplaint in the WhatsApp Group
+</div>
+
+<section class="info-grid">
+  <div class="panel">
+    <strong>Graduation Year</strong><br>
+    2025
+  </div>
+  <div class="panel">
+    <strong>Motto</strong><br>
+    Wisdon, Wealth, Excellence
+  </div>
+</section>
+
+<div class="gallery-title">🎓 Students Gallery</div>
+
+<section class="gallery" id="gallery">
+  
+  <div class="card">
+    <div class="photo">
+      <img src="godspower.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Godspower.U</div>
+    <div class="badge">+234(0)8148953237</div>
+  </div>
+
+  <div class="card">
+    <div class="photo">
+      <img src="helen.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Helen.M</div>
+    <div class="badge">+234(0)9022957488</div>
+  </div>
+
+    <div class="card">
+    <div class="photo">
+      <img src="michael.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Michael.E</div>
+    <div class="badge">+234(0)8088350903</div>
+  </div>
+  
+    <div class="card">
+    <div class="photo">
+      <img src="pristine.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Pristine.H</div>
+    <div class="badge">+234(0)8110555616</div>
+  </div>
+
+    <div class="card">
+    <div class="photo">
+      <img src="david.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">David.E</div>
+    <div class="badge">+234(0)7033845122</div>
+  </div>
+
+    <div class="card">
+    <div class="photo">
+      <img src="mercy.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Mercy.N</div>
+    <div class="badge">+234(0)808046082</div>
+  </div>
+
+    <div class="card">
+    <div class="photo">
+      <img src="chibueze.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Chibueze.w</div>
+    <div class="badge">+234(0)7033845122</div>
+  </div>
+
+      <div class="card">
+    <div class="photo">
+      <img src="gideon.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Gideon.U</div>
+    <div class="badge">+234(0)8070701734</div>
+  </div>
+
+  <div class="card">
+    <div class="photo">
+      <img src="kizito.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Kizito.I</div>
+    <div class="badge">+234(0)8106479124</div>
+  </div>
+
+      <div class="card">
+    <div class="photo">
+      <img src="chiamaka.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Chiamaka.J</div>
+    <div class="badge">+234(0)8100929421</div>
+  </div>
+
+      <div class="card">
+    <div class="photo">
+      <img src="favour.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Favour.B</div>
+    <div class="badge">+234(0)9132785547</div>
+  </div>
+
+  <div class="card">
+    <div class="photo">
+      <img src="ihuoma.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Ihuoma.C</div>
+    <div class="badge">+234(0)8104494675</div>
+  </div>
+
+  <div class="card">
+    <div class="photo">
+      <img src=".jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Emmanuel.S</div>
+    <div class="badge">+234(0)7081922150</div>
+  </div>
+
+    <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Chibuike.G</div>
+    <div class="badge">Class of 2026</div>
+  </div>
+
+      <div class="card">
+    <div class="photo">
+      <img src=".jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Precious.C</div>
+    <div class="badge">+234(0)8186994644</div>
+  </div>
+
+      <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Prise.F</div>
+    <div class="badge">+234(0)8131467063</div>
+  </div>
+
+        <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">(Full name unconfirmed)</div>
+    <div class="badge">+234(0)8143956260</div>
+  </div>
+
+          <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">(Full name unconfirmed)</div>
+    <div class="badge">+234(0)9068393060</div>
+  </div>
+
+        <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Pelumi.D</div>
+    <div class="badge">+234(0)7081662534</div>
+  </div>
+
+          <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Chidera.E</div>
+    <div class="badge">(Unknown)</div>
+  </div>
+
+          <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Fredrick.M</div>
+    <div class="badge">(Unknown)</div>
+  </div>
+
+        <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">(Full name unconfirmed)</div>
+    <div class="badge">+234(0)9048115141</div>
+  </div>
+
+        <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Precious.A</div>
+    <div class="badge">Unknown</div>
+  </div>
+
+        <div class="card">
+    <div class="photo">
+      <img src="images/student5.jpg" alt="Student Photo">
+      <span>No Photo</span>
+    </div>
+    <div class="name">Chiamaka.N</div>
+    <div class="badge">Unknown</div>
+  </div>
+
+</section>
+
+<section class="whatsapp">
+  <h3>Official WhatsApp Group</h3>
+  <p>Join the official group for announcements and discussions.</p>
+
+  <!-- PASTE YOUR REAL WHATSAPP INVITE LINK BELOW -->
+  <a href="https://chat.whatsapp.com/Hn9iwwj6rPKKKuO15EPsa8" target="_blank">Join WhatsApp Group</a>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Elite Alumni Portal</p>
+  <p>Designed by Godspower.U (VEK)</p>
+</footer>
+
+</main>
+
+<script>
+const passInput=document.getElementById("pass");
+const lock=document.getElementById("lockScreen");
+const content=document.getElementById("content");
+const error=document.getElementById("error");
+
+passInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  if(passInput.value==="htopmax"){
+   lock.style.opacity="0";
+   lock.style.visibility="hidden";
+   content.style.opacity="1";
+   animateCards();
+  }else error.style.display="block";
+ }
+});
+
+function animateCards(){
+ document.querySelectorAll(".card").forEach((c,i)=>{
+  setTimeout(()=>c.classList.add("show"),i*120);
+ });
+}
+</script>
+
+</body>
+</html>
